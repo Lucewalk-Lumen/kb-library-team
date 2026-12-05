@@ -1,11 +1,11 @@
 {
   "name": "kb-library-team",
   "expertType": "team",
-  "version": "1.0.5",
+  "version": "1.1.1",
   "description": "A 7-member expert team for knowledge-base management across the full lifecycle: ingest, classification, maturity promotion, indexing, grounded Q&A, quality inspection, archiving and metrics.",
   "author": {
     "name": "Xing Bu",
-    "email": "347014200+Lucewalk@users.noreply.github.com"
+    "email": "buxing@gdufe.edu.cn"
   },
   "agents": [
     "./agents/kb-library-team-lead.md",
@@ -133,14 +133,14 @@
     "zh": "智博资料室"
   },
   "displayDescription": {
-    "zh": "7 人知识管理专家团队，覆盖采集、分类、晋级、索引、问答、巡检、归档、度量，把散落资料整理成随问随答的知识库。",
-    "en": "A 7-member knowledge-management expert team covering the full lifecycle of your knowledge base: ingest, classify, promote, index, grounded Q&A, inspection, archiving and metrics — turning scattered materials into a queryable personal knowledge library."
+    "zh": "7人专家团把散乱资料炼成可信知识库：体检出快报、问答带出处、旧版只归档不删除，全程你确认才动手。",
+    "en": "A 7-member knowledge-management expert team covering the full lifecycle of your knowledge base: ingest, classify, promote, index, grounded Q&A, inspection, archiving and metrics. Get an instant mechanical-layer report first, answers with citations, archive-only versioning, and your confirmation before any write."
   },
   "avatar": "avatars/team.png",
   "categoryId": "04-DataAI",
   "defaultInitPrompt": {
-    "zh": "帮我把这个知识库做一次全面体检，找出分类混乱、死链和过期内容，给出整改清单。",
-    "en": "Run a full checkup on my knowledge base: find messy categories, dead links and stale content, then give me a fix list."
+    "zh": "我还没接入自己的知识库，先用你内置的示例库给我演示一次体检：30秒内先出健康分、死链数、孤儿数、重复对数、四池分布这5项快报，再出完整整改清单，看完我再决定要不要接入自己的库实测。",
+    "en": "I haven't connected my own vault yet — demo a checkup on your built-in sample vault first: within 30 seconds show me the 5-metric quick report (health score, dead links, orphans, duplicates, four-pool distribution), then the full fix list, and I'll decide whether to connect my own vault for a real run."
   },
   "plugin": "kb-library-team",
   "tags": [
@@ -159,16 +159,16 @@
   ],
   "quickPrompts": [
     {
-      "zh": "帮我把这个知识库做一次全面体检，找出分类混乱、死链和过期内容，给出整改清单。",
-      "en": "Run a full checkup on my knowledge base: find messy categories, dead links and stale content, then give me a fix list."
+      "zh": "我还没接入自己的知识库，先用你内置的示例库给我演示一次体检：30秒内先出健康分、死链数、孤儿数、重复对数、四池分布这5项快报，再出完整整改清单，看完我再决定要不要接入自己的库实测。",
+      "en": "I haven't connected my own vault yet — demo a checkup on your built-in sample vault first: within 30 seconds show me the 5-metric quick report (health score, dead links, orphans, duplicates, four-pool distribution), then the full fix list, and I'll decide whether to connect my own vault for a real run."
     },
     {
-      "zh": "这批新资料帮我登记入库：先出归类清单，我确认后再放进知识库。",
-      "en": "Register this batch of materials into my knowledge base: show the classification plan first, file them only after I confirm."
+      "zh": "这是我的库路径，帮我做一次完整体检：先出5项机械层数字快报让我判断要不要深挖，再做判断层巡检（冲突、过期、事实纪律），最后给一份带严重度分级的整改清单，我确认后才执行。",
+      "en": "Here's my vault path — run a full checkup: first give me the 5-metric mechanical-layer quick report so I can decide whether to dig deeper, then run the judgment-level inspection (conflicts, staleness, fact discipline), and finally a severity-ranked fix list. Execute nothing until I confirm."
     },
     {
-      "zh": "基于我的知识库回答这个问题，每条结论都标注出处和置信度。",
-      "en": "Answer this question grounded in my knowledge base, citing sources and confidence for every claim."
+      "zh": "基于我的库回答：我们的客户投诉标准处理流程是什么？逐条标注出处与置信度，库内没有的明确说「库内无据」，不要猜。",
+      "en": "Answer from my vault: what is our standard process for handling customer complaints? Cite the source and confidence for each point, mark anything not in the vault as \"no in-vault source\", and do not guess."
     }
   ],
   "keywords": [

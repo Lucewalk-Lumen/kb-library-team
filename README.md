@@ -1,106 +1,54 @@
-# kb-library-team
+# 智博资料室（kb-library-team）
 
-**智博资料室** · v1.0.5 · `team`
+> **命名说明**：本馆中文显示名为 **智博资料室**，英文显示名与资产 ID 同为 **kb-library-team**。资产 ID `kb-library-team` 为平台历史标识不可修改，其中 `kb` 音译为 **「智博」**——「智」对应智慧、智能管理，「博」对应博学、博采众长；「智博资料室」即 `kb-library-team` 的中文对应名，三层命名（资产 ID / 英文显示名 / 中文显示名）字面同源、语义统一。包内 7 个智能体与技能目录沿用的 `kb-` 前缀，亦按「智博」理解，与资产 ID 保持同源。
 
-> KB Library Team — a chief knowledge officer with six internalized domains that turns scattered files into a query-ready knowledge base
+一支 7 人专家团，覆盖知识库全生命周期治理：采集入库、分类组织、成熟度晋级、索引导航、基于库的问答、质量巡检、版本归档与价值度量。方法论形态中立，支持本地 Obsidian 库、本地 LLM Wiki、腾讯 IMA 知识库、腾讯乐享企业知识库等多种宿主；宿主相关特例放在技能的 `skills/kb-governance-playbook/references/hosts/` 中。
 
+## 团队成员
 
-Part of the [Lucewalk Lumen](https://github.com/Lucewalk-Lumen/about-me) collection.
+| 成员 | 头衔 | 负责领域 | 对应八域 |
+|---|---|---|---|
+| 库正 | 首席知识管理官 | 编排调度、确认权门禁、跨成员信息中转 | 编排/门禁 |
+| 罗采 | 采集入库官 | 多源资料登记、提取、归一化与入库护栏 | ①采集 |
+| 林归类 | 分类组织官 | 目录体系设计、分类方案与批量归类规划 | ②分类 |
+| 关晋 | 晋级评审官 | idea→draft→official 成熟度门槛评审 | ③晋级 |
+| 苏航 | 索引导航官 | MOC 总索引、双链、标签体系与死链治理 | ④索引 |
+| 齐证 | 问答质量官 | 基于库的 grounding 问答与判断层质量巡检 | ⑤问答 + ⑥巡检（判断层） |
+| 安档 | 归档度量官 | 只归档不删除的版本管理、健康度量与机械层快报 | ⑦归档 + ⑧度量 + 机械层归口 |
 
+## 使用示例
 
-## What it does
+- 「先用你的示例库给我演示一次知识库体检。」（**没接自己的库也能看**：30 秒内先出健康分、死链数、孤儿数、重复对数、四池分布这 5 项快报，再出完整整改清单，数字由脚本真实计算）
+- 「这是我的库路径，帮我做一次完整体检：先出 5 项机械层数字快报让我判断要不要深挖，再做判断层巡检，最后给带严重度分级的整改清单，我确认后才执行。」
+- 「这批资料帮我登记入库，先出清单我确认后再执行。」
+- 「基于我的知识库回答这个问题，逐条标注依据来源与置信度；库内没有的明确说『库内无据』。」
+- 「这条 idea 够不够格升 draft？给我一份待晋级候选评审。」
+- 「产品手册 v2 已发布，帮我把 v1 走归档流程，登记替代关系并附回滚路径。」
 
-- **Ingest** — multi-source intake with normalization and hard guardrails (≤50 files per batch)
-- **Classify** — directory design and batch classification plans, executed only after your confirmation
-- **Promote** — four-pool maturity gates (idea → draft → official → archive) as the single quality standard
-- **Index** — MOC / index / bidirectional links / tags, kept on separate layers
-- **Grounded Q&A** — answers that cite the library entry they came from
-- **Archive & metrics** — archive-without-delete versioning plus health and value metrics
+> **首次体验无需准备知识库**：未提供库路径时，专家团自动用 `skills/kb-governance-playbook/references/demo-vault/` 的内置示例库演示核心能力（该示例库为已治理的干净库，演示呈现完整体检流程、四池分布统计与健康分计算，数字真实可复算）；提供你的库路径或授权对应连接器后即可切换为实测。
 
-## How it works
+## 宿主访问方式
 
-- One chief knowledge officer (库正) carries six internalized domains instead of spawning sub-agents
-- A governance playbook skill (`kb-governance-playbook`) encodes the operating rules
-- Single-domain, read-only requests can be answered directly; everything else walks the full SOP
+| 宿主 | 访问方式 | 用户需准备 | 特例文档 |
+|---|---|---|---|
+| **Obsidian** | 本地文件系统直接读写 | 提供 Vault 本地路径（无需连接器） | `skills/kb-governance-playbook/references/hosts/obsidian-host.md` |
+| **LLM Wiki** | 本地文件系统直接读写 | 提供 Wiki 根目录本地路径（无需连接器） | `skills/kb-governance-playbook/references/hosts/llm-wiki-host.md` |
+| **腾讯 IMA** | ima-mcp 连接器 | 在 WorkBuddy 连接器管理中授权 ima-mcp | `skills/kb-governance-playbook/references/hosts/ima-host.md` |
+| **腾讯乐享** | lexiang 连接器 | 在 WorkBuddy 连接器管理中授权 lexiang | `skills/kb-governance-playbook/references/hosts/lexiang-host.md` |
 
-## Agent roster
+## 工作原则
 
-| Agent | Role |
-|---|---|
-| `kb-answer-quality-officer` | 问答质量官 - 齐证 |
-| `kb-archive-metrics-officer` | 归档度量官 - 安档 |
-| `kb-classify-officer` | 分类组织官 - 林归类 |
-| `kb-index-navigator` | 索引导航官 - 苏航 |
-| `kb-ingest-officer` | 采集入库官 - 罗采 |
-| `kb-library-team-lead` | 首席知识管理官 - 库正 |
-| `kb-promotion-reviewer` | 晋级评审官 - 关晋 |
-
-## Skills
-
-`kb-governance-playbook`
-
-## Install
-
-1. Download the package zip from [Releases](https://github.com/Lucewalk-Lumen/kb-library-team/releases) or clone this repo;
-2. Unzip keeping the `.codebuddy-plugin/` manifest structure intact;
-3. Import/register in WorkBuddy (custom connector → trust & enable).
-
-
-## Version
-
-Current release: **v1.0.5**. See the package manifest for details.
-
-
-## License
-
-MIT — see [LICENSE](LICENSE).
-
-
----
-
-## How to use / 如何使用
-
-This is an **expert package / skill for the WorkBuddy AI assistant**.
-
-**Prerequisites · 前置条件**
-- WorkBuddy installed and signed in (latest version recommended).
-- Prepare your own materials first (e.g. your literature library / course outline) — the agent works under a "stay faithful to the source, cite the page" rule.
-
-**Import / enable · 导入 / 启用**
-1. Download the package zip from this repo's **Releases**, or clone the repo; keep the `.codebuddy-plugin/` manifest intact.
-2. In WorkBuddy, *custom connector → trust & enable*, or import the expert / enable the skill from the skill center.
-3. Run one minimal example below to confirm the output matches your standards.
-
-**Minimal example · 最小示例**
-> 把这批资料按四池成熟度归档、建索引并可溯源问答。
-
-
-**Portability · 可移植性** — Delivered for WorkBuddy; won't run as-is elsewhere, but the methodology is documented in plain text and can be re-implemented on another platform. Knowledge is portable even if the runtime isn't.
-
-**More · 更多**
-Full onboarding & per-line guidance: portal [Lucewalk Lumen · 沐光行客](https://github.com/Lucewalk-Lumen/about-me) → "How to use". Issues: open one on this repo.
-
-<details>
-<summary><strong>📖 中文说明(Chinese README)</strong></summary>
-
-# 智博资料室
-
-**智博资料室:一位首席知识官内化六域职能,把散落文件变成可随问随答的知识库**
-
-- 版本:v1.0.5 · 类型:team
-- 版本真源:包内 `.codebuddy-plugin/plugin.json` 的 `version` 字段
-- 所属合集:[Lucewalk Experts 门户](https://github.com/Lucewalk-Lumen/about-me)(全部产品目录与品牌说明)
+- 确认权在你：一切写操作（移动、入库、晋级、归档、索引写入）先列清单，经你确认后执行。确认分三层——方案确认（1 次）、批次授权（1 次）、写前确认（保留），批量执行不逐批打断。
+- 快报先行：体检/评审/审计开局先出机械层数字快报（健康分、死链、孤儿、重复、四池分布，8 行以内），你再决定要不要做全量判断层巡检。
+- 只归档不删除：旧版本进归档区并登记替代关系，日志只追加，附回滚路径。
+- 答得准：基于库的问答引用先行，逐条标注「库内有据 / 库内无据-外源 / 不确定」与置信度。
+- 数字可复算：健康分、重复检测、死链扫描、门槛预检由随附脚本确定性计算，统一由安档执行。
 
 ## 安装
 
-1. 从本仓库 [Releases](https://github.com/Lucewalk-Lumen/kb-library-team/releases) 页下载该包 zip(或直接克隆仓库);
-2. 解压后**保持内部清单结构不变**(`.codebuddy-plugin/` 目录);
-3. 在 WorkBuddy 中导入/注册(自定义连接器入口 → 信任并启用)。
+在 WorkBuddy 中导入本包后，settings.json 已将默认 agent 指向主理人库正；直接对团队说出你的知识库路径与诉求即可开始。
 
-能力详解见上方英文文档;品牌与全部产品目录见门户仓库。
+## 随附资产
 
-## 许可
-
-MIT——详见 [LICENSE](LICENSE)。
-
-</details>
+- `skills/kb-governance-playbook/`：治理方法论（八域模型、四池成熟度、grounding 纪律、巡检清单、归档协议、度量方法、冷启动能力地图、环境前置准备）、4 个确定性脚本与 5 份产出模板。
+- `references/cases/`：8 个真实场景改编案例（整理归类、治理体检、查询回答、采集入库、冷启动搭建、成熟度晋级、版本归档、质量审计）。
